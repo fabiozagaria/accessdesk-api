@@ -116,13 +116,13 @@ Serve Docker con Compose v2. `docker-compose.yml` avvia due servizi:
 | `db` | PostgreSQL 18 con utente `dev` e database `accessdesk_pg`, dati nel volume `pgdata` |
 | `api` | l'applicazione con profilo `postgres`, avviata solo quando il database risponde all'healthcheck |
 
-Creare nella radice del progetto un file `.env`, escluso da git, con le variabili lette da Compose:
+Creare nella radice del progetto un file `.env`, escluso da git, copiando il modello `.env.example` (`cp .env.example .env`, in PowerShell `Copy-Item .env.example .env`) e compilando i valori. Le variabili lette da Compose sono:
 
 ```dotenv
 PG_PASSWORD=<password_a_scelta>
 SECRET_KEY=<chiave_base64>
 # Opzionale: porta locale del database, predefinita 5432
-DB_PORT=5432
+# DB_PORT=5432
 ```
 
 `SECRET_KEY` si genera per esempio con `openssl rand -base64 32`. Se `PG_PASSWORD` o `SECRET_KEY` mancano, Compose si ferma con un messaggio esplicito.
