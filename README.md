@@ -1,12 +1,12 @@
 # AccessDesk — API per richieste di accesso software
 
-**Versione corrente:** `v0.1.0-alpha.1` (prerelease).
+**Release ufficiale:** [v0.1.0](https://github.com/fabiozagaria/accessdesk-api/releases/tag/v0.1.0).
 
 **Ticket:** IT-2026-014  
 **Cliente simulato:** Northstar Services S.r.l.  
 **Sviluppatore:** Fabio Zagaria  
 
-**Concluso come progetto di studio**
+**Concluso come progetto di studio il 3 dicembre 2026.**
 
 I tre test API su H2 verificano che un dipendente riceva 404 per una richiesta altrui, che riceva 403 se prova a decidere e che l’approvazione del manager resti valida dopo un secondo tentativo respinto con 409. Il collaudo finale su PostgreSQL reale e la verifica di decisioni concorrenti restano fuori dall’ambito di queste prove.
 
@@ -25,7 +25,7 @@ Consegna backend locale, senza frontend. L'implementazione include utenti persis
 5. [Modalità di consegna](src/main/docs/05-consegna.md)
 6. [Registro delle decisioni](src/main/docs/06-decision-log.md)
 
-I documenti originali restano consultabili; il requisito MySQL originale è superato dalla scelta PostgreSQL predefinito descritta in questo README. Le differenze rispetto al comportamento corrente sono indicate sotto; le checklist originali non sono state aggiornate con questo intervento.
+I documenti originali restano consultabili; il requisito MySQL originale è superato dalla scelta PostgreSQL predefinito descritta in questo README. Le differenze rispetto al comportamento corrente sono indicate sotto; il resoconto finale raccoglie gli esiti verificati.
 
 ## Stack e scelte tecniche
 
@@ -223,7 +223,7 @@ Gli endpoint /auth/register e /auth/login sono permitAll. La configurazione corr
 | GET | /api/requests | MANAGER | 200, pagina globale |
 | PATCH | /api/requests/{id}/decision | MANAGER | 200, body vuoto |
 
-Il dettaglio effettivo è /api/requests/{id}, non /api/requests/mine/{id}. La creazione restituisce attualmente 204, mentre il contratto originale richiede 201. Per una richiesta inesistente o appartenente a un altro employee il comportamento locale verificato è 404; la checklist originale indicava 403 per il secondo caso. Queste differenze vanno riconciliate prima della consegna.
+Il dettaglio effettivo è /api/requests/{id}, non /api/requests/mine/{id}. La creazione restituisce attualmente 204, mentre il contratto originale richiede 201. Per una richiesta inesistente o appartenente a un altro employee il comportamento locale verificato è 404; la checklist originale indicava 403 per il secondo caso. Queste differenze sono registrate nel resoconto di consegna.
 
 ### Creazione di una richiesta
 
@@ -292,7 +292,7 @@ Durante il collaudo sono state applicate e verificate in locale:
 
 Le tre correzioni sono ora presenti su main e sono state verificate tramite lettura dei sorgenti remoti dopo il push del 23 ottobre 2026. Questa verifica non equivale a eseguire build o test sul checkout remoto.
 
-## Cosa manca per chiudere la consegna
+## Checklist originale e limiti alla chiusura
 
 - [x] Sincronizzare le correzioni locali sopra elencate.
 - [x] Eseguire test automatici sul flusso decisionale e sui permessi. I tre casi di `RequestApiTests` passano su H2 con JDK 21.
@@ -303,7 +303,7 @@ Le tre correzioni sono ora presenti su main e sono state verificate tramite lett
 - [ ] Riconciliare contratto e checklist con creazione 204/201, risposta 404/403 e formato delle liste paginate.
 - [x] Timestamp degli errori calcolato per ogni risposta con `Instant.now()` nel metodo che costruisce `APIError` (verifica del sorgente del 25 ottobre).
 - [ ] Collaudare login JWT e accesso Bearer su PostgreSQL: token valido, scaduto, alterato, utente non più presente, ruoli/permessi e assenza di token. Verificare anche la modalità HTTP Basic ancora attiva.
-- [ ] Completare checklist e resoconto finale dei documenti 04 e 05.
+- [x] Pubblicare il [resoconto finale](src/main/docs/05-consegna.md#resoconto-finale).
 
 Ulteriori verifiche di robustezza: input enum non valido nella decisione, credenziali errate, registrazione duplicata e decisioni simultanee. La presenza di @Version non dimostra da sola che il conflitto concorrente restituisca una risposta API gestita.
 

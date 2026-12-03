@@ -1,5 +1,7 @@
 # 03 — Contratto REST API
 
+Contratto iniziale. Per i percorsi e le risposte implementati, consultare gli [endpoint nel README](../../../README.md#endpoint-implementati). [Resoconto di chiusura del 3 dicembre 2026](05-consegna.md#resoconto-finale).
+
 Percorsi e semantica HTTP sono vincolanti per questa consegna. **L'organizzazione interna del codice non è prescritta.**
 
 ## Endpoint

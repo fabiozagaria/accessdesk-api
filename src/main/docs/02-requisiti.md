@@ -1,5 +1,7 @@
 # 02 — Requisiti e regole di business
 
+Requisiti assegnati all’avvio del progetto. [Resoconto di chiusura del 3 dicembre 2026](05-consegna.md#resoconto-finale).
+
 I codici `RF` identificano requisiti funzionali; `RT` quelli tecnici.
 
 ## Dati di una richiesta

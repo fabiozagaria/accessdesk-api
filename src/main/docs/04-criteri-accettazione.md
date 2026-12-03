@@ -1,5 +1,7 @@
 # 04 — Criteri di accettazione (QA)
 
+Checklist originale. Le caselle conservano gli esiti annotati durante il collaudo manuale. [Resoconto di chiusura del 3 dicembre 2026](05-consegna.md#resoconto-finale).
+
 **Istruzioni:** esegui tu queste verifiche con Postman/curl e annota gli esiti. Non sono soluzioni né test già scritti.
 
 | ID | Scenario da verificare | Atteso | Esito |
