@@ -1,5 +1,7 @@
 # 01 — Brief del cliente
 
+Brief originale del progetto di studio. [Resoconto di chiusura del 3 dicembre 2026](05-consegna.md#resoconto-finale).
+
 **Richiedente:** Responsabile IT di Northstar Services S.r.l. (azienda simulata di circa 30 persone).
 
 > «Oggi chi ha bisogno di un programma per lavorare mi scrive su chat. A volte approvo, altre volte rifiuto, ma dopo una settimana nessuno sa più quale richiesta sia stata gestita. Vorrei un servizio interno molto piccolo per ricevere richieste e decidere se approvarle o rifiutarle. I dipendenti devono poter seguire solo le loro pratiche. Non abbiamo bisogno di un sito web adesso: basta un'API che un'altra applicazione potrà usare in futuro.»

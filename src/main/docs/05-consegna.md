@@ -17,23 +17,14 @@
 
 Non servono UI, JWT, refresh token, invio email, Docker, pipeline CI/CD, logging avanzato, sistemi distribuiti o refactoring estetici. Non ampliare lo scope senza una necessità legata ai requisiti.
 
-## Resoconto finale da compilare
-
-Copia e completa questo blocco a progetto finito:
-
-```text
-Ticket: IT-2026-014 — AccessDesk
-Repository:
-Branch / commit di consegna:
-Avvio locale verificato: sì/no
-Criteri di accettazione superati: __ / 16
-Test automatici eseguiti: __ (passati __)
-Scelte tecniche principali:
-Problema più difficile incontrato:
-Come l'ho risolto senza assistenza:
-Limitazioni note:
-```
-
 ## Regola per la futura code review
 
 La revisione avverrà **solo su richiesta dopo che avrai dichiarato il lavoro finito**. La revisione può valutare correttezza, sicurezza, naming, separazione responsabilità, uso di JPA, gestione delle transazioni e test. Il revisore **non deve modificare codice senza consenso**.
+
+## Resoconto finale
+
+AccessDesk, ticket IT-2026-014, è concluso come progetto di studio il 3 dicembre 2026. La [release ufficiale v0.1.0](https://github.com/fabiozagaria/accessdesk-api/releases/tag/v0.1.0) identifica il commit di consegna `d0a6d553c18ebf527bb30907e3313f2d39d131f1`.
+
+Con JDK 21 e H2 sono passati i tre test API: lettura di una richiesta altrui (404), decisione vietata al dipendente (403) e approvazione del manager conservata dopo una seconda decisione (409). Maven ha contato 8 test, zero fallimenti, errori o salti. Due metodi JWT preesistenti sono esercizi vuoti.
+
+Il collaudo finale copre decisioni sequenziali su H2. Restano fuori ambito PostgreSQL reale e decisioni concorrenti. Il totale dei 16 criteri originali superati non è stato accertato. Il dettaglio delle differenze rispetto al contratto originale (creazione 204, lettura altrui 404 e liste paginate) è nel [README](../../../README.md#endpoint-implementati).
