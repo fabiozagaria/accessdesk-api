@@ -292,7 +292,7 @@ Le tre correzioni sono ora presenti su main e sono state verificate tramite lett
 ## Cosa manca per chiudere la consegna
 
 - [x] Sincronizzare le correzioni locali sopra elencate.
-- [ ] Eseguire almeno due test automatici significativi: un flusso corretto e un caso di errore/permesso, come richiesto dalla consegna. Il test remoto ispezionato è soltanto contextLoads.
+- [x] Eseguire test automatici sul flusso decisionale e sui permessi. I tre casi di `RequestApiTests` passano su H2 con JDK 21.
 - [ ] Completare i casi originali non ancora verificati esplicitamente: nome assente, urgenza sconosciuta, /mine del secondo employee, ID realmente inesistente e pagina senza risultati.
 - [ ] Registrare una prova esplicita di persistenza dopo riavvio.
 - [ ] Verificare paginazione su pagine diverse e ordinamento con richieste STANDARD/URGENT e date diverse; la prova proposta non è stata eseguita in questa sessione.
@@ -310,6 +310,21 @@ Ulteriori verifiche di robustezza: input enum non valido nella decisione, creden
 bash mvnw test
 bash mvnw clean package
 ```
+
+Per eseguire soltanto i tre casi API con JDK 21, usare `bash mvnw -Dtest=RequestApiTests test`.
+In [RequestApiTests](src/test/java/org/progetti/accessdeskapi/RequestApiTests.java), partire da
+`createPendingRequest()` e seguire le chiamate MockMvc: il proprietario legge lo stesso ID
+che al collega restituisce 404; un EMPLOYEE riceve 403 sulla decisione; il MANAGER
+approva e il successivo rifiuto restituisce 409. Il proprietario rilegge lo stato dopo ogni tentativo.
+I ruoli provengono dal database tramite HTTP Basic. Le decisioni sono sequenziali e il database è H2.
+
+Per eseguire tutta la suite su H2, incluso `contextLoads`, dalla radice del repository:
+
+```bash
+SECRET_KEY="$(openssl rand -base64 32)" SPRING_PROFILES_ACTIVE=demo bash mvnw test
+```
+
+I risultati per classe sono nei file TXT e XML di `target/surefire-reports/`.
 
 Su Windows usare .\mvnw.cmd. I test che caricano il contesto richiedono un datasource disponibile e configurato. Tentativo di `bash mvnw test` del 25 ottobre 2026: bloccato prima della compilazione dalla risoluzione DNS di Maven Central; Maven segnalava inoltre dichiarazioni duplicate preesistenti di `maven-compiler-plugin` nel POM, unificate il 15 novembre 2026. Nessun test eseguito. L'ambiente di revisione dispone di JDK 17 anziché del JDK 21 richiesto e non dispone di PostgreSQL: build e collaudo applicativo restano da eseguire in un ambiente adeguato.
 
