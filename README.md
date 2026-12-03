@@ -5,7 +5,10 @@
 **Ticket:** IT-2026-014  
 **Cliente simulato:** Northstar Services S.r.l.  
 **Sviluppatore:** Fabio Zagaria  
-**Stato al 25 ottobre 2026:** progetto backend in sviluppo. PostgreSQL predefinito, login JWT e filtro Bearer implementati; flussi applicativi collaudati manualmente il 23 ottobre con HTTP Basic. Collaudo completo JWT/PostgreSQL e consegna finale ancora aperti.
+
+**Concluso come progetto di studio**
+
+I tre test API su H2 verificano che un dipendente riceva 404 per una richiesta altrui, che riceva 403 se prova a decidere e che l’approvazione del manager resti valida dopo un secondo tentativo respinto con 409. Il collaudo finale su PostgreSQL reale e la verifica di decisioni concorrenti restano fuori dall’ambito di queste prove.
 
 ## Obiettivo e ambito
 
@@ -350,4 +353,4 @@ Verificato con lo stack Docker su un database vuoto: build dell'immagine riuscit
 
 ## Allineamento della documentazione — 25 ottobre 2026
 
-README aggiornato tramite confronto con controller, servizi, configurazione Security, filtro JWT, DTO, handler degli errori e profili database del commit `6a1fbdb692b22ef1a16e6114304ab7585555f90a`. Aggiornamento documentale: nessuna modifica Java o database, nessun nuovo collaudo runtime. Le prove manuali del 23 ottobre rimangono distinte dalle funzionalità successive ancora da verificare. Il progetto non è dichiarato concluso.
+README aggiornato tramite confronto con controller, servizi, configurazione Security, filtro JWT, DTO, handler degli errori e profili database del commit `6a1fbdb692b22ef1a16e6114304ab7585555f90a`. Aggiornamento documentale: nessuna modifica Java o database, nessun nuovo collaudo runtime. Le prove manuali del 23 ottobre rimangono distinte dalle funzionalità successive ancora da verificare. Alla data di quella revisione il progetto era ancora aperto.
